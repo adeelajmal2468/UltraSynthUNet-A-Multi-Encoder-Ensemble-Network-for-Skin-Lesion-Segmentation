@@ -11,6 +11,7 @@
 [![Keras](https://img.shields.io/badge/Keras-2.10-D00000?style=flat-square&logo=keras&logoColor=white)](https://keras.io/)
 [![HAM10000](https://img.shields.io/badge/Dataset-HAM10000-087E8B?style=flat-square)](https://doi.org/10.7910/DVN/DBW86T)
 [![ISIC2018](https://img.shields.io/badge/Dataset-ISIC2018-087E8B?style=flat-square)](https://challenge.isic-archive.com/landing/2018/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24739991.svg)](https://doi.org/10.5281/zenodo.24739991)
 
 [Overview](#overview) · [Architecture](#model-architecture) · [Code directory](#code-directory) · [Installation](#installation) · [Datasets](#dataset-preparation) · [Training](#training) · [Evaluation](#evaluation) · [Reproducibility](#reproducibility)
 
@@ -464,13 +465,21 @@ The supplied scripts implement the 224 × 224 binary cross entropy workflow. Add
 | GPU memory exhausted | Reduce the batch size if supported, use sequential branch evaluation or the ISIC2018 CPU option. A changed batch size changes the training configuration, so use a separate run directory. |
 | Resume checkpoint rejected | Check optimizer state, completed epochs, source models and the training step count. Do not silently discard a valid optimizer state. |
 
+## Software availability
+
+The source code and accompanying documentation for UltraSynthUNet are archived on Zenodo. The archived software can be accessed and downloaded using the following permanent DOI.
+
+**Zenodo:** [10.5281/zenodo.24739991](https://doi.org/10.5281/zenodo.24739991)
+
 ## Data and model availability
 
 The datasets can be obtained from their official sources listed in the dataset preparation section. The pretrained encoder initialization is provided through Keras Applications. Trained segmentation model files and exact study split lists are separate reproducibility artifacts. They are not bundled with the current code archive.
 
 ## Citation and acknowledgements
 
-If this implementation is used in research, please acknowledge UltraSynthUNet by its study title, *UltraSynthUNet: A Multi-Encoder Ensemble Network for Skin Lesion Segmentation*. Use the final publication citation once the bibliographic details are available.
+If this implementation is used in research, please cite the archived software release on Zenodo and the corresponding research article once its bibliographic details are available.
+
+**Software:** *UltraSynthUNet: A Multi-Encoder Ensemble Network for Skin Lesion Segmentation*. Zenodo. [https://doi.org/10.5281/zenodo.24739991](https://doi.org/10.5281/zenodo.24739991).
 
 Please also cite the original dataset publications and comply with their respective usage terms:
 
