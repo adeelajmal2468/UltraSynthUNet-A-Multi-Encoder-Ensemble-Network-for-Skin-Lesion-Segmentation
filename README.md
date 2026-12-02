@@ -14,7 +14,7 @@
 [![Source Code DOI](https://img.shields.io/badge/Source%20Code-10.5281%2Fzenodo.24739991-007EC6)](https://doi.org/10.5281/zenodo.24739991)
 [![Data Splits DOI](https://img.shields.io/badge/Data%20Splits-10.5281%2Fzenodo.24743219-007EC6)](https://doi.org/10.5281/zenodo.24743219)
 
-[Overview](#overview) · [Architecture](#model-architecture) · [Code directory](#code-directory) · [Installation](#installation) · [Datasets](#dataset-preparation) · [Training](#training) · [Evaluation](#evaluation) · [Reproducibility](#reproducibility)
+[Overview](#overview) · [Architecture](#model-architecture) · [Code directory](#code-directory) · [Installation](#installation) · [Datasets](#dataset-preparation) · [Training](#training) · [Evaluation](#evaluation) · [Reproducibility](#reproducibility) · [Software availability](#software-availability) · [Data and model availability](#data-and-model-availability) · [Citation](#citation-and-acknowledgements)
 
 </div>
 
@@ -200,7 +200,11 @@ Keep the output folders writable and ensure adequate storage for augmented image
 | HAM10000 | [Images and metadata](https://doi.org/10.7910/DVN/DBW86T) · [Lesion masks](https://doi.org/10.7910/DVN/DBW86T/EGDUDF) | Binary lesion segmentation across seven diagnostic categories |
 | ISIC2018 | [Official challenge data](https://challenge.isic-archive.com/data/#2018) | Task 1, lesion boundary segmentation |
 
-The image datasets, exact study split files and trained segmentation weights are not included in the supplied code package. Obtain the datasets from their original sources and observe the corresponding data use conditions. The ImageNet initialization is downloaded automatically by Keras when required, unless it is already cached.
+The original image datasets and trained segmentation weights are not included in the supplied code package. Obtain the datasets from their original sources and observe the corresponding data use conditions.
+
+The experimental training, validation and testing partition files for HAM10000 and ISIC2018 are publicly available through Zenodo at [10.5281/zenodo.24743219](https://doi.org/10.5281/zenodo.24743219).
+
+The ImageNet initialization is downloaded automatically by Keras when required, unless it is already cached.
 
 ### HAM10000 preparation
 
@@ -453,7 +457,17 @@ The following steps help maintain a consistent experimental setup:
 - Retain the original source model paths or manifests, training histories and evaluation output files.
 - Use the same mask threshold, probability threshold, evaluation resolution and metric aggregation as the intended experiment.
 
-The supplied scripts implement the 224 × 224 binary cross entropy workflow. Additional manuscript experiments, exact HAM10000 study partitions, trained segmentation checkpoints and result tables are not present in this code package. The supplied code should not be treated as a complete archive of every reported experiment until the corresponding artifacts have been provided.
+### Experimental data splits
+
+The training, validation and testing partition files for HAM10000 and ISIC2018 are archived separately on Zenodo to support experimental transparency and reproducibility.
+
+[Download Experimental Data Splits](https://doi.org/10.5281/zenodo.24743219)
+
+The archive contains six CSV files documenting the recorded partition membership and corresponding image and segmentation mask filenames. The HAM10000 files additionally include diagnostic categories and numerical class identifiers.
+
+Original and augmented image filenames are preserved as recorded in the prepared datasets. The accompanying archive documentation describes the partition statistics, filename conventions and limitations. The HAM10000 partitions contain shared source image identifiers across splits, which should be considered when interpreting evaluation results. The CSV files alone do not establish lesion level independence or allow exact regeneration of augmented image content.
+
+The supplied scripts implement the 224 × 224 binary cross entropy workflow. Additional manuscript experiments, trained segmentation checkpoints and result tables are not present in this code package. The supplied code should not be treated as a complete archive of every reported experiment until the corresponding artifacts have been provided.
 
 ### Common issues
 
@@ -474,13 +488,23 @@ The source code and accompanying documentation for UltraSynthUNet are archived o
 
 ## Data and model availability
 
-The datasets can be obtained from their official sources listed in the dataset preparation section. The pretrained encoder initialization is provided through Keras Applications. Trained segmentation model files and exact study split lists are separate reproducibility artifacts. They are not bundled with the current code archive.
+The original datasets can be obtained from their official sources listed in the dataset preparation section. The pretrained encoder initialization is provided through Keras Applications.
+
+| Resource | Availability |
+| :--- | :--- |
+| Source code and documentation | [Zenodo DOI: 10.5281/zenodo.24739991](https://doi.org/10.5281/zenodo.24739991) |
+| Experimental data splits for HAM10000 and ISIC2018 | [Zenodo DOI: 10.5281/zenodo.24743219](https://doi.org/10.5281/zenodo.24743219) |
+| Trained segmentation models | Not included in the current code archive |
+
+The data split archive contains the six training, validation and testing CSV files. The original images and segmentation masks are not redistributed as part of this archive.
 
 ## Citation and acknowledgements
 
-If this implementation is used in research, please cite the archived software release on Zenodo and the corresponding research article once its bibliographic details are available.
+If this implementation or the associated partition files are used in research, please cite the relevant Zenodo records and the corresponding research article once its bibliographic details are available.
 
 **Software:** *UltraSynthUNet: A Multi-Encoder Ensemble Network for Skin Lesion Segmentation*. Zenodo. [https://doi.org/10.5281/zenodo.24739991](https://doi.org/10.5281/zenodo.24739991).
+
+**Experimental data splits:** UltraSynthUNet, experimental data splits for HAM10000 and ISIC2018. Zenodo. [https://doi.org/10.5281/zenodo.24743219](https://doi.org/10.5281/zenodo.24743219).
 
 Please also cite the original dataset publications and comply with their respective usage terms:
 
