@@ -1,0 +1,9 @@
+# Suggested compatibility environment for Python 3.9 and TensorFlow 2.10.
+# These are proposed pins, not an export of the original environment.
+tensorflow==2.10.1
+keras==2.10.0
+numpy==1.23.5
+opencv-python==4.8.1.78
+Pillow==9.5.0
+matplotlib==3.7.5
+h5py==3.8.0
