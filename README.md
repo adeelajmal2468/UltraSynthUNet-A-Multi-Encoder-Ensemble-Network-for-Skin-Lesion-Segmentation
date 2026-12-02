@@ -11,7 +11,8 @@
 [![Keras](https://img.shields.io/badge/Keras-2.10-D00000?style=flat-square&logo=keras&logoColor=white)](https://keras.io/)
 [![HAM10000](https://img.shields.io/badge/Dataset-HAM10000-087E8B?style=flat-square)](https://doi.org/10.7910/DVN/DBW86T)
 [![ISIC2018](https://img.shields.io/badge/Dataset-ISIC2018-087E8B?style=flat-square)](https://challenge.isic-archive.com/landing/2018/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24739991.svg)](https://doi.org/10.5281/zenodo.24739991)
+[![Source Code DOI](https://img.shields.io/badge/Source%20Code-10.5281%2Fzenodo.24739991-007EC6)](https://doi.org/10.5281/zenodo.24739991)
+[![Data Splits DOI](https://img.shields.io/badge/Data%20Splits-10.5281%2Fzenodo.24743219-007EC6)](https://doi.org/10.5281/zenodo.24743219)
 
 [Overview](#overview) · [Architecture](#model-architecture) · [Code directory](#code-directory) · [Installation](#installation) · [Datasets](#dataset-preparation) · [Training](#training) · [Evaluation](#evaluation) · [Reproducibility](#reproducibility)
 
