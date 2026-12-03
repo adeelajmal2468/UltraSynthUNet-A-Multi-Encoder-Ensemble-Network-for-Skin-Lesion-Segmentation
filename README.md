@@ -13,6 +13,7 @@
 [![ISIC2018](https://img.shields.io/badge/Dataset-ISIC2018-087E8B?style=flat-square)](https://challenge.isic-archive.com/landing/2018/)
 [![Source Code DOI](https://img.shields.io/badge/Source%20Code-10.5281%2Fzenodo.24739991-007EC6)](https://doi.org/10.5281/zenodo.24739991)
 [![Data Splits DOI](https://img.shields.io/badge/Data%20Splits-10.5281%2Fzenodo.24743219-007EC6)](https://doi.org/10.5281/zenodo.24743219)
+[![Trained Model Weights DOI](https://img.shields.io/badge/Model%20Weights-10.5281%2Fzenodo.24740509-007EC6)](https://doi.org/10.5281/zenodo.24740509)
 
 [Overview](#overview) · [Architecture](#model-architecture) · [Code directory](#code-directory) · [Installation](#installation) · [Datasets](#dataset-preparation) · [Training](#training) · [Evaluation](#evaluation) · [Reproducibility](#reproducibility) · [Software availability](#software-availability) · [Data and model availability](#data-and-model-availability) · [Citation](#citation-and-acknowledgements)
 
@@ -200,7 +201,7 @@ Keep the output folders writable and ensure adequate storage for augmented image
 | HAM10000 | [Images and metadata](https://doi.org/10.7910/DVN/DBW86T) · [Lesion masks](https://doi.org/10.7910/DVN/DBW86T/EGDUDF) | Binary lesion segmentation across seven diagnostic categories |
 | ISIC2018 | [Official challenge data](https://challenge.isic-archive.com/data/#2018) | Task 1, lesion boundary segmentation |
 
-The original image datasets and trained segmentation weights are not included in the supplied code package. Obtain the datasets from their original sources and observe the corresponding data use conditions.
+The original image datasets are not included in the supplied code package. Obtain the datasets from their original sources and observe the corresponding data use conditions. The trained segmentation models and weights for HAM10000 and ISIC2018 are available separately on Zenodo at [10.5281/zenodo.24740509](https://doi.org/10.5281/zenodo.24740509).
 
 The experimental training, validation and testing partition files for HAM10000 and ISIC2018 are publicly available through Zenodo at [10.5281/zenodo.24743219](https://doi.org/10.5281/zenodo.24743219).
 
@@ -347,9 +348,11 @@ python ISIC2018_combined_aug_train_ResNet50V2_UNET.py
 cd ..
 ```
 
-Run these commands sequentially rather than launching all models on the same GPU. If complete compatible trained branch models are available, this stage can be skipped.
+Run these commands sequentially rather than launching all models on the same GPU. To evaluate the available trained models or construct an ensemble using compatible trained branches, download the [trained model archive](https://doi.org/10.5281/zenodo.24740509). Individual branch training can be skipped when the required compatible models are available.
 
 ### Stage 2. Configure the branch model files
+
+Download the required HAM10000 or ISIC2018 model files from the [Zenodo trained model archive](https://doi.org/10.5281/zenodo.24740509). Extract the downloaded archives where applicable and preserve the model filenames and directory structure. Select the model files corresponding to the intended dataset, architecture and experimental configuration.
 
 The scripts load complete Keras H5 models, not weight only H5 files. Check the source selection before building the ensemble. Each source model must accept a 224 × 224 RGB input and return a single channel sigmoid probability map.
 
@@ -400,7 +403,7 @@ Retain the checkpoints, CSV logs, run configuration files where generated and so
 
 ## Evaluation
 
-Evaluation scripts load trained models and calculate segmentation metrics without retraining. Run the individual testing script linked in the [code directory](#code-directory) for each required model. For example:
+Evaluation scripts load trained models and calculate segmentation metrics without retraining. Download the required models from the [trained model archive](https://doi.org/10.5281/zenodo.24740509) and use the corresponding [experimental data splits](https://doi.org/10.5281/zenodo.24743219). Configure the local model and dataset paths as described above. Run the individual testing script linked in the [code directory](#code-directory) for each required model. For example:
 
 ```bash
 cd HAM10000
@@ -467,7 +470,17 @@ The archive contains six CSV files documenting the recorded partition membership
 
 Original and augmented image filenames are preserved as recorded in the prepared datasets. The accompanying archive documentation describes the partition statistics, filename conventions and limitations. The HAM10000 partitions contain shared source image identifiers across splits, which should be considered when interpreting evaluation results. The CSV files alone do not establish lesion level independence or allow exact regeneration of augmented image content.
 
-The supplied scripts implement the 224 × 224 binary cross entropy workflow. Additional manuscript experiments, trained segmentation checkpoints and result tables are not present in this code package. The supplied code should not be treated as a complete archive of every reported experiment until the corresponding artifacts have been provided.
+### Trained segmentation models and weights
+
+The trained segmentation models and weights for HAM10000 and ISIC2018 are archived separately on Zenodo to facilitate model evaluation without repeating the complete training procedure.
+
+[Download Trained Models and Weights](https://doi.org/10.5281/zenodo.24740509)
+
+Select the required files according to the dataset, architecture, input resolution and training configuration. Follow the model loading and path configuration instructions in the [training](#training) and [evaluation](#evaluation) sections. Complete Keras models, weight only files and TensorFlow checkpoints require compatible loading procedures. For checkpoint based ensemble restoration, retain the required source models and checkpoint files together.
+
+### Scope of the archived implementation
+
+The supplied scripts implement the 224 × 224 binary cross entropy workflow. Experimental data splits and trained segmentation models are available through their separate Zenodo records. Additional manuscript experiment implementations and result tables are not present in this code package. Reproduction of every reported experiment requires the corresponding model files, configurations, preprocessing information and evaluation procedures.
 
 ### Common issues
 
@@ -494,17 +507,19 @@ The original datasets can be obtained from their official sources listed in the 
 | :--- | :--- |
 | Source code and documentation | [Zenodo DOI: 10.5281/zenodo.24739991](https://doi.org/10.5281/zenodo.24739991) |
 | Experimental data splits for HAM10000 and ISIC2018 | [Zenodo DOI: 10.5281/zenodo.24743219](https://doi.org/10.5281/zenodo.24743219) |
-| Trained segmentation models | Not included in the current code archive |
+| Trained segmentation models and weights for HAM10000 and ISIC2018 | [Zenodo DOI: 10.5281/zenodo.24740509](https://doi.org/10.5281/zenodo.24740509) |
 
-The data split archive contains the six training, validation and testing CSV files. The original images and segmentation masks are not redistributed as part of this archive.
+The data split archive contains the six training, validation and testing CSV files. The trained model archive provides the released segmentation models and weights for both datasets. The original images and segmentation masks are not redistributed as part of the data split archive. The three Zenodo records are complementary resources and can be downloaded separately.
 
 ## Citation and acknowledgements
 
-If this implementation or the associated partition files are used in research, please cite the relevant Zenodo records and the corresponding research article once its bibliographic details are available.
+If this implementation, the associated partition files or the trained segmentation models are used in research, please cite the relevant Zenodo records and the corresponding research article once its bibliographic details are available.
 
 **Software:** *UltraSynthUNet: A Multi-Encoder Ensemble Network for Skin Lesion Segmentation*. Zenodo. [https://doi.org/10.5281/zenodo.24739991](https://doi.org/10.5281/zenodo.24739991).
 
 **Experimental data splits:** UltraSynthUNet, experimental data splits for HAM10000 and ISIC2018. Zenodo. [https://doi.org/10.5281/zenodo.24743219](https://doi.org/10.5281/zenodo.24743219).
+
+**Trained segmentation models and weights:** UltraSynthUNet, trained segmentation models and model weights for HAM10000 and ISIC2018. Zenodo. [https://doi.org/10.5281/zenodo.24740509](https://doi.org/10.5281/zenodo.24740509).
 
 Please also cite the original dataset publications and comply with their respective usage terms:
 
